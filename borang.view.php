@@ -1,383 +1,189 @@
-
 <!DOCTYPE html>
 <html lang="ms">
 
 <head>
     <meta charset="UTF-8">
-    <title>Borang Permohonan Cuti</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <style>
-        body {
-            background-color: #f4f4f4;
-            font-family: Arial, sans-serif;
-        }
+    <title>Borang Permohonan Cuti Kecemasan</title>
 
-        .container {
-            width: 80%;
-            margin: 40px auto;
-        }
-
-        .card {
-            background-color: white;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px #ccc;
-            overflow: hidden;
-        }
-
-        .header {
-            background-color: #0d6efd;
-            color: white;
-            padding: 35px 20px;
-            text-align: center;
-            position: relative;
-        }
-
-        .top-links {
-            position: absolute;
-            top: 15px;
-            right: 20px;
-        }
-
-        .top-links a {
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-            margin-left: 8px;
-        }
-
-        .top-links a:hover {
-            color: yellow;
-        }
-
-        .card-body {
-            padding: 30px;
-        }
-
-        .form-group {
-            margin-bottom: 18px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 7px;
-            font-weight: bold;
-        }
-
-        input, select, textarea {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            box-sizing: border-box;
-        }
-
-        .row {
-            display: flex;
-            gap: 20px;
-        }
-
-        .row .form-group {
-            flex: 1;
-        }
-
-        button {
-            width: 100%;
-            padding: 13px;
-            background-color: #0d6efd;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background-color: #084298;
-        }
-
-        .alert {
-            padding: 15px;
-            margin-bottom: 20px;
-            border-radius: 5px;
-        }
-
-        .primary {
-            background-color: #cfe2ff;
-        }
-
-        .success {
-            background-color: #d1e7dd;
-        }
-
-        .info {
-            background-color: #cff4fc;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            background-color: white;
-        }
-
-        th, td {
-            border: 1px solid #ccc;
-            padding: 10px;
-            text-align: left;
-        }
-
-        th {
-            background-color: #cfe2ff;
-        }
-
-        .link {
-            display: block;
-            text-align: center;
-            margin-top: 20px;
-        }
-
-        .link a {
-            color: #0d6efd;
-            text-decoration: none;
-        }
-
-        @media (max-width: 700px) {
-            .container {
-                width: 95%;
-            }
-
-            .row {
-                display: block;
-            }
-
-            .top-links {
-                position: static;
-                margin-bottom: 15px;
-            }
-        }
-    </style>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
 </head>
 
-<body>
+<body class="bg-light">
 
-<div class="container">
+<div class="container mt-4 mb-5">
 
-    <div class="card">
+    <!-- Three buttons -->
+    <div class="d-flex justify-content-end gap-2 mb-4">
 
-        <div class="header">
+        <a href="index.php?sumber=session" class="btn btn-primary">
+            Session
+        </a>
 
-            <div class="top-links">
-                <a href="index.php?show=session">[ Session ]</a>
-                <a href="index.php?show=cookies">[ Cookies ]</a>
-                <a href="index.php?show=mysql">[ MySQL ]</a>
-            </div>
+        <a href="index.php?sumber=cookies" class="btn btn-success">
+            Cookies
+        </a>
 
-            <h2>BORANG PERMOHONAN CUTI</h2>
-            <p>Permohonan Cuti Pelajar</p>
+        <a href="index.php?sumber=mysql" class="btn btn-warning">
+            MySQL
+        </a>
 
-        </div>
+    </div>
 
-        <div class="card-body">
+    <div class="card shadow">
 
-            <!-- SESSION -->
+        <div class="card-body p-4">
 
-            <?php if ($show == "session"): ?>
+            <h3 class="text-center mb-4">
+                BORANG PERMOHONAN CUTI KECEMASAN
+            </h3>
 
-                <div class="alert primary">
-
-                    <h3>Session Information</h3>
-
-                    Nama:
-                    <?= htmlspecialchars($_SESSION['nama'] ?? 'No session data') ?>
-
-                    <br><br>
-
-                    No. Matrik:
-                    <?= htmlspecialchars($_SESSION['matrik'] ?? 'No session data') ?>
-
+            <?php if ($message != ""): ?>
+                <div class="alert alert-info">
+                    <?= e($message) ?>
                 </div>
-
             <?php endif; ?>
-
-            <!-- COOKIES -->
-
-            <?php if ($show == "cookies"): ?>
-
-                <div class="alert success">
-
-                    <h3>Cookies Information</h3>
-
-                    Nama:
-                    <?= htmlspecialchars($nama_cookie ?: 'No cookie data') ?>
-
-                    <br><br>
-
-                    Cookies expire after 7 days.
-
-                </div>
-
-            <?php endif; ?>
-
-            <!-- MYSQL -->
-
-            <?php if ($show == "mysql"): ?>
-
-                <div class="alert info">
-
-                    <h3>MySQL - Saved Applications</h3>
-
-                    <table>
-
-                        <tr>
-                            <th>ID</th>
-                            <th>Nama</th>
-                            <th>No. Matrik</th>
-                            <th>Jenis Cuti</th>
-                        </tr>
-
-                        <?php if ($result && $result->num_rows > 0): ?>
-
-                            <?php while ($row = $result->fetch_assoc()): ?>
-
-                                <tr>
-                                    <td><?= htmlspecialchars($row['id']) ?></td>
-                                    <td><?= htmlspecialchars($row['nama']) ?></td>
-                                    <td><?= htmlspecialchars($row['matrik']) ?></td>
-                                    <td><?= htmlspecialchars($row['jenis_cuti']) ?></td>
-                                </tr>
-
-                            <?php endwhile; ?>
-
-                        <?php else: ?>
-
-                            <tr>
-                                <td colspan="4">Tiada rekod permohonan.</td>
-                            </tr>
-
-                        <?php endif; ?>
-
-                    </table>
-
-                </div>
-
-            <?php endif; ?>
-
-            <!-- SUCCESS MESSAGE -->
-
-            <?php if ($success): ?>
-
-                <div class="alert success">
-                    Permohonan cuti berjaya dihantar!
-                </div>
-
-            <?php endif; ?>
-
-            <!-- APPLICATION FORM -->
 
             <form action="proses.php" method="POST">
 
-                <div class="form-group">
-
-                    <label>Nama Penuh</label>
-
-                    <input type="text"
-                           name="nama"
-                           value="<?= htmlspecialchars($nama_cookie) ?>"
-                           required>
-
-                </div>
-
-                <div class="form-group">
-
-                    <label>No. Matrik</label>
+                <!-- Nama -->
+                <div class="mb-3">
+                    <label class="form-label">
+                        Nama Penuh <span class="text-danger">*</span>
+                    </label>
 
                     <input type="text"
-                           name="matrik"
-                           required>
+                           name="nama_penuh"
+                           class="form-control"
+                           value="<?= e($data['nama_penuh']) ?>">
 
-                </div>
-
-                <div class="form-group">
-
-                    <label>Program / Kelas</label>
-
-                    <input type="text"
-                           name="program"
-                           required>
-
-                </div>
-
-                <div class="form-group">
-
-                    <label>Jenis Cuti</label>
-
-                    <select name="jenis_cuti" required>
-
-                        <option value="">-- Pilih Jenis Cuti --</option>
-
-                        <option value="Cuti Sakit">Cuti Sakit</option>
-
-                        <option value="Cuti Kecemasan">Cuti Kecemasan</option>
-
-                        <option value="Cuti Urusan Keluarga">
-                            Cuti Urusan Keluarga
-                        </option>
-
-                        <option value="Lain-lain">Lain-lain</option>
-
-                    </select>
-
-                </div>
-
-                <div class="row">
-
-                    <div class="form-group">
-
-                        <label>Tarikh Mula Cuti</label>
-
-                        <input type="date"
-                               name="tarikh_mula"
-                               required>
-
+                    <div class="text-danger">
+                        <?= e($errors['nama_penuh'] ?? '') ?>
                     </div>
-
-                    <div class="form-group">
-
-                        <label>Tarikh Akhir Cuti</label>
-
-                        <input type="date"
-                               name="tarikh_akhir"
-                               required>
-
-                    </div>
-
                 </div>
 
-                <div class="form-group">
+                <!-- IC -->
+                <div class="mb-3">
+                    <label class="form-label">
+                        No. Kad Pengenalan <span class="text-danger">*</span>
+                    </label>
 
-                    <label>Sebab Permohonan</label>
+                    <input type="text"
+                           name="no_ic"
+                           class="form-control"
+                           maxlength="12"
+                           value="<?= e($data['no_ic']) ?>">
+
+                    <div class="text-danger">
+                        <?= e($errors['no_ic'] ?? '') ?>
+                    </div>
+                </div>
+
+                <!-- Matric -->
+                <div class="mb-3">
+                    <label class="form-label">
+                        No. Matrik <span class="text-danger">*</span>
+                    </label>
+
+                    <input type="text"
+                           name="no_matrik"
+                           class="form-control"
+                           value="<?= e($data['no_matrik']) ?>">
+
+                    <div class="text-danger">
+                        <?= e($errors['no_matrik'] ?? '') ?>
+                    </div>
+                </div>
+
+                <!-- Class -->
+                <div class="mb-3">
+                    <label class="form-label">
+                        Kelas <span class="text-danger">*</span>
+                    </label>
+
+                    <input type="text"
+                           name="kelas"
+                           class="form-control"
+                           value="<?= e($data['kelas']) ?>">
+
+                    <div class="text-danger">
+                        <?= e($errors['kelas'] ?? '') ?>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="mb-3">
+                    <label class="form-label">
+                        Alamat E-mel <span class="text-danger">*</span>
+                    </label>
+
+                    <input type="text"
+                           name="email"
+                           class="form-control"
+                           value="<?= e($data['email']) ?>">
+
+                    <div class="text-danger">
+                        <?= e($errors['email'] ?? '') ?>
+                    </div>
+                </div>
+
+                <!-- Date -->
+                <div class="mb-3">
+                    <label class="form-label">
+                        Tarikh Cuti <span class="text-danger">*</span>
+                    </label>
+
+                    <input type="date"
+                           name="tarikh_cuti"
+                           class="form-control"
+                           value="<?= e($data['tarikh_cuti']) ?>">
+
+                    <div class="text-danger">
+                        <?= e($errors['tarikh_cuti'] ?? '') ?>
+                    </div>
+                </div>
+
+                <!-- Duration -->
+                <div class="mb-3">
+                    <label class="form-label">
+                        Tempoh Cuti (Hari) <span class="text-danger">*</span>
+                    </label>
+
+                    <input type="number"
+                           name="tempoh_cuti"
+                           class="form-control"
+                           min="1"
+                           value="<?= e($data['tempoh_cuti']) ?>">
+
+                    <div class="text-danger">
+                        <?= e($errors['tempoh_cuti'] ?? '') ?>
+                    </div>
+                </div>
+
+                <!-- Reason -->
+                <div class="mb-3">
+                    <label class="form-label">
+                        Sebab Permohonan <span class="text-danger">*</span>
+                    </label>
 
                     <textarea name="sebab"
-                              rows="4"
-                              required></textarea>
+                              class="form-control"
+                              rows="4"><?= e($data['sebab']) ?></textarea>
 
+                    <div class="text-danger">
+                        <?= e($errors['sebab'] ?? '') ?>
+                    </div>
                 </div>
 
-                <button type="submit">
-                    Hantar Permohonan
+                <button type="submit" class="btn btn-primary w-100">
+                    Submit
                 </button>
 
             </form>
 
-            <div class="link">
-
-                <a href="senarai.php">
-                    Lihat Senarai Permohonan
-                </a>
-
-            </div>
-
         </div>
-
     </div>
 
 </div>
