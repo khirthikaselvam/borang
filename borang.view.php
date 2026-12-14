@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ms">
 
@@ -5,12 +6,22 @@
     <meta charset="UTF-8">
     <title>Borang Permohonan Cuti</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-    rel="stylesheet">
-
     <style>
         body {
             background-color: #f4f4f4;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            width: 80%;
+            margin: 40px auto;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px #ccc;
+            overflow: hidden;
         }
 
         .header {
@@ -23,8 +34,8 @@
 
         .top-links {
             position: absolute;
-            top: 20px;
-            right: 25px;
+            top: 15px;
+            right: 20px;
         }
 
         .top-links a {
@@ -35,50 +46,150 @@
         }
 
         .top-links a:hover {
-            text-decoration: underline;
             color: yellow;
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .row .form-group {
+            flex: 1;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background-color: #0d6efd;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #084298;
+        }
+
+        .alert {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        .primary {
+            background-color: #cfe2ff;
+        }
+
+        .success {
+            background-color: #d1e7dd;
+        }
+
+        .info {
+            background-color: #cff4fc;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #cfe2ff;
+        }
+
+        .link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .link a {
+            color: #0d6efd;
+            text-decoration: none;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                width: 95%;
+            }
+
+            .row {
+                display: block;
+            }
+
+            .top-links {
+                position: static;
+                margin-bottom: 15px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-<div class="container mt-5 mb-5">
+<div class="container">
 
-    <div class="card shadow border-0">
+    <div class="card">
 
         <div class="header">
 
             <div class="top-links">
-
                 <a href="index.php?show=session">[ Session ]</a>
-
                 <a href="index.php?show=cookies">[ Cookies ]</a>
-
                 <a href="index.php?show=mysql">[ MySQL ]</a>
-
             </div>
 
-            <h2 class="mt-4">BORANG PERMOHONAN CUTI</h2>
-
+            <h2>BORANG PERMOHONAN CUTI</h2>
             <p>Permohonan Cuti Pelajar</p>
 
         </div>
 
-        <div class="card-body p-4">
+        <div class="card-body">
 
             <!-- SESSION -->
 
             <?php if ($show == "session"): ?>
 
-                <div class="alert alert-primary">
+                <div class="alert primary">
 
-                    <h5>Session Information</h5>
+                    <h3>Session Information</h3>
 
                     Nama:
                     <?= htmlspecialchars($_SESSION['nama'] ?? 'No session data') ?>
 
-                    <br>
+                    <br><br>
 
                     No. Matrik:
                     <?= htmlspecialchars($_SESSION['matrik'] ?? 'No session data') ?>
@@ -87,19 +198,18 @@
 
             <?php endif; ?>
 
-
             <!-- COOKIES -->
 
             <?php if ($show == "cookies"): ?>
 
-                <div class="alert alert-success">
+                <div class="alert success">
 
-                    <h5>Cookies Information</h5>
+                    <h3>Cookies Information</h3>
 
                     Nama:
                     <?= htmlspecialchars($nama_cookie ?: 'No cookie data') ?>
 
-                    <br>
+                    <br><br>
 
                     Cookies expire after 7 days.
 
@@ -107,29 +217,26 @@
 
             <?php endif; ?>
 
-
             <!-- MYSQL -->
 
             <?php if ($show == "mysql"): ?>
 
-                <div class="alert alert-info">
+                <div class="alert info">
 
-                    <h5>MySQL - Saved Applications</h5>
+                    <h3>MySQL - Saved Applications</h3>
 
-                    <div class="table-responsive">
+                    <table>
 
-                        <table class="table table-bordered table-striped">
+                        <tr>
+                            <th>ID</th>
+                            <th>Nama</th>
+                            <th>No. Matrik</th>
+                            <th>Jenis Cuti</th>
+                        </tr>
 
-                            <tr class="table-primary">
-                                <th>ID</th>
-                                <th>Nama</th>
-                                <th>No. Matrik</th>
-                                <th>Jenis Cuti</th>
-                            </tr>
+                        <?php if ($result && $result->num_rows > 0): ?>
 
-                            <?php if ($result && $result->num_rows > 0): ?>
-
-                                <?php while ($row = $result->fetch_assoc()): ?>
+                            <?php while ($row = $result->fetch_assoc()): ?>
 
                                 <tr>
                                     <td><?= htmlspecialchars($row['id']) ?></td>
@@ -138,82 +245,72 @@
                                     <td><?= htmlspecialchars($row['jenis_cuti']) ?></td>
                                 </tr>
 
-                                <?php endwhile; ?>
+                            <?php endwhile; ?>
 
-                            <?php else: ?>
+                        <?php else: ?>
 
-                                <tr>
-                                    <td colspan="4">Tiada rekod permohonan.</td>
-                                </tr>
+                            <tr>
+                                <td colspan="4">Tiada rekod permohonan.</td>
+                            </tr>
 
-                            <?php endif; ?>
+                        <?php endif; ?>
 
-                        </table>
-
-                    </div>
+                    </table>
 
                 </div>
 
             <?php endif; ?>
-
 
             <!-- SUCCESS MESSAGE -->
 
             <?php if ($success): ?>
 
-                <div class="alert alert-success">
-
+                <div class="alert success">
                     Permohonan cuti berjaya dihantar!
-
                 </div>
 
             <?php endif; ?>
-
 
             <!-- APPLICATION FORM -->
 
             <form action="proses.php" method="POST">
 
-                <div class="mb-3">
+                <div class="form-group">
 
-                    <label class="form-label">Nama Penuh</label>
+                    <label>Nama Penuh</label>
 
                     <input type="text"
-                    name="nama"
-                    class="form-control"
-                    value="<?= htmlspecialchars($nama_cookie) ?>"
-                    required>
+                           name="nama"
+                           value="<?= htmlspecialchars($nama_cookie) ?>"
+                           required>
 
                 </div>
 
-                <div class="mb-3">
+                <div class="form-group">
 
-                    <label class="form-label">No. Matrik</label>
+                    <label>No. Matrik</label>
 
                     <input type="text"
-                    name="matrik"
-                    class="form-control"
-                    required>
+                           name="matrik"
+                           required>
 
                 </div>
 
-                <div class="mb-3">
+                <div class="form-group">
 
-                    <label class="form-label">Program / Kelas</label>
+                    <label>Program / Kelas</label>
 
                     <input type="text"
-                    name="program"
-                    class="form-control"
-                    required>
+                           name="program"
+                           required>
 
                 </div>
 
-                <div class="mb-3">
+                <div class="form-group">
 
-                    <label class="form-label">Jenis Cuti</label>
+                    <label>Jenis Cuti</label>
 
-                    <select name="jenis_cuti"
-                    class="form-select" required>
+                    <select name="jenis_cuti" required>
 
                         <option value="">-- Pilih Jenis Cuti --</option>
 
@@ -233,55 +330,45 @@
 
                 <div class="row">
 
-                    <div class="col-md-6 mb-3">
+                    <div class="form-group">
 
-                        <label class="form-label">Tarikh Mula Cuti</label>
+                        <label>Tarikh Mula Cuti</label>
 
                         <input type="date"
-                        name="tarikh_mula"
-                        class="form-control"
-                        required>
+                               name="tarikh_mula"
+                               required>
 
                     </div>
 
-                    <div class="col-md-6 mb-3">
+                    <div class="form-group">
 
-                        <label class="form-label">Tarikh Akhir Cuti</label>
+                        <label>Tarikh Akhir Cuti</label>
 
                         <input type="date"
-                        name="tarikh_akhir"
-                        class="form-control"
-                        required>
+                               name="tarikh_akhir"
+                               required>
 
                     </div>
 
                 </div>
 
-                <div class="mb-3">
+                <div class="form-group">
 
-                    <label class="form-label">Sebab Permohonan</label>
+                    <label>Sebab Permohonan</label>
 
                     <textarea name="sebab"
-                    class="form-control"
-                    rows="4"
-                    required></textarea>
+                              rows="4"
+                              required></textarea>
 
                 </div>
 
-                <div class="d-grid">
-
-                    <button type="submit"
-                    class="btn btn-primary btn-lg">
-
-                        Hantar Permohonan
-
-                    </button>
-
-                </div>
+                <button type="submit">
+                    Hantar Permohonan
+                </button>
 
             </form>
 
-            <div class="text-center mt-3">
+            <div class="link">
 
                 <a href="senarai.php">
                     Lihat Senarai Permohonan

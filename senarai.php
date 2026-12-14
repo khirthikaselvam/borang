@@ -1,3 +1,4 @@
+
 <?php
 
 include 'db.php';
@@ -12,74 +13,135 @@ $result = $conn->query(
 <html lang="ms">
 
 <head>
+
     <meta charset="UTF-8">
     <title>Senarai Permohonan Cuti</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-    rel="stylesheet">
+    <style>
+
+        body {
+            background-color: #f4f4f4;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            width: 90%;
+            margin: 40px auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px #ccc;
+        }
+
+        h2 {
+            text-align: center;
+            color: #0d6efd;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #cfe2ff;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f4f4f4;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #0d6efd;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background-color: #084298;
+        }
+
+    </style>
+
 </head>
 
-<body class="bg-light">
+<body>
 
-<div class="container mt-5">
+<div class="container">
 
-    <h2 class="text-center mb-4">
-        Senarai Permohonan Cuti
-    </h2>
+    <h2>Senarai Permohonan Cuti</h2>
 
-    <div class="card shadow p-3">
+    <table>
 
-        <div class="table-responsive">
+        <tr>
+            <th>ID</th>
+            <th>Nama</th>
+            <th>No. Matrik</th>
+            <th>Program</th>
+            <th>Jenis Cuti</th>
+            <th>Tarikh Mula</th>
+            <th>Tarikh Akhir</th>
+            <th>Sebab</th>
+        </tr>
 
-            <table class="table table-bordered table-striped">
+        <?php if ($result && $result->num_rows > 0): ?>
 
-                <thead class="table-primary">
+            <?php while ($row = $result->fetch_assoc()): ?>
 
-                    <tr>
-                        <th>ID</th>
-                        <th>Nama</th>
-                        <th>No. Matrik</th>
-                        <th>Program</th>
-                        <th>Jenis Cuti</th>
-                        <th>Tarikh Mula</th>
-                        <th>Tarikh Akhir</th>
-                        <th>Sebab</th>
-                    </tr>
+                <tr>
 
-                </thead>
+                    <td><?= htmlspecialchars($row['id']) ?></td>
 
-                <tbody>
+                    <td><?= htmlspecialchars($row['nama']) ?></td>
 
-                    <?php while ($row = $result->fetch_assoc()): ?>
+                    <td><?= htmlspecialchars($row['matrik']) ?></td>
 
-                    <tr>
+                    <td><?= htmlspecialchars($row['program']) ?></td>
 
-                        <td><?= htmlspecialchars($row['id']) ?></td>
-                        <td><?= htmlspecialchars($row['nama']) ?></td>
-                        <td><?= htmlspecialchars($row['matrik']) ?></td>
-                        <td><?= htmlspecialchars($row['program']) ?></td>
-                        <td><?= htmlspecialchars($row['jenis_cuti']) ?></td>
-                        <td><?= htmlspecialchars($row['tarikh_mula']) ?></td>
-                        <td><?= htmlspecialchars($row['tarikh_akhir']) ?></td>
-                        <td><?= htmlspecialchars($row['sebab']) ?></td>
+                    <td><?= htmlspecialchars($row['jenis_cuti']) ?></td>
 
-                    </tr>
+                    <td><?= htmlspecialchars($row['tarikh_mula']) ?></td>
 
-                    <?php endwhile; ?>
+                    <td><?= htmlspecialchars($row['tarikh_akhir']) ?></td>
 
-                </tbody>
+                    <td><?= htmlspecialchars($row['sebab']) ?></td>
 
-            </table>
+                </tr>
 
-        </div>
+            <?php endwhile; ?>
 
-        <a href="index.php" class="btn btn-primary">
-            Kembali ke Borang
-        </a>
+        <?php else: ?>
 
-    </div>
+            <tr>
+                <td colspan="8">Tiada rekod permohonan cuti.</td>
+            </tr>
+
+        <?php endif; ?>
+
+    </table>
+
+    <a href="index.php" class="btn">
+        Kembali ke Borang
+    </a>
 
 </div>
 
 </body>
 </html>
+
+<?php
+
+$conn->close();
+
+?>

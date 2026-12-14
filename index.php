@@ -4,16 +4,16 @@ session_start();
 
 include 'db.php';
 
-// COOKIES
+// Cookies
 $nama_cookie = $_COOKIE['nama'] ?? '';
 
-// GET DATA
+// Get selected display
 $show = $_GET['show'] ?? '';
 
-// SUCCESS MESSAGE
+// Success message
 $success = isset($_GET['success']);
 
-// MYSQL DATA
+// MySQL records
 $result = null;
 
 if ($show == "mysql") {
@@ -24,7 +24,7 @@ if ($show == "mysql") {
 
 }
 
-// LOAD VIEW
+// Display interface
 require 'borang.view.php';
 
 ?>
